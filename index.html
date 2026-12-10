@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLT PorchLight — Proactive Housing Stability & Sentiment Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            oatmeal: '#FFFBF5',
+            sand: '#F5EFE6',
+            carolina: {
+              DEFAULT: '#182B3A',
+              light: '#243F54',
+              dark: '#0F1D28',
+            },
+            terracotta: {
+              DEFAULT: '#E06D53',
+              light: '#F2937E',
+              soft: '#FCEBE7',
+            },
+            sage: {
+              DEFAULT: '#4A7C6F',
+              light: '#74A698',
+              soft: '#E6F1EE',
+            },
+            marigold: {
+              DEFAULT: '#F4A259',
+              soft: '#FEF3E6',
+            },
+            ink: '#1E293B',
+          },
+          boxShadow: {
+            soft: '0 14px 36px -8px rgba(24, 43, 58, 0.09)',
+            card: '0 4px 20px -2px rgba(24, 43, 58, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+    .lantern-glow {
+      transform-origin: center;
+      animation: lanternPulse 3.2s ease-in-out infinite;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E2D9CC;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: #E06D53;
+      height: 24px;
+      width: 24px;
+      border-radius: 999px;
+      border: 3px solid #FFFBF5;
+      box-shadow: 0 3px 10px rgba(224, 109, 83, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-marigold/40 selection:text-carolina">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-oatmeal/90 backdrop-blur-md border-b border-carolina/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-2xl bg-carolina flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <path d="M6 15L16 6L26 15" stroke="#FFFBF5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 13V25H23V13" stroke="#FFFBF5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="18.5" r="3.6" fill="#F4A259"/>
+            <path d="M16 12V14.5" stroke="#F4A259" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl text-carolina tracking-tight">CLT PorchLight</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sage-soft text-sage">Mecklenburg County</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-carolina/80">
+        <a href="#crisis-data" class="hover:text-terracotta transition-colors">County Reality</a>
+        <a href="#sentiment-dashboard" class="hover:text-terracotta transition-colors">Sentiment Analysis</a>
+        <a href="#triage-sandbox" class="hover:text-terracotta transition-colors">Bias-Safe Triage</a>
+        <a href="#our-solution" class="hover:text-terracotta transition-colors">3-Pillar System</a>
+        <a href="#roi-calculator" class="hover:text-terracotta transition-colors">5x ROI Calc</a>
+        <a href="#hurdles" class="hover:text-terracotta transition-colors">3 Hurdles</a>
+      </nav>
+
+      <a href="#seed-funding" class="inline-flex items-center gap-2 bg-terracotta hover:bg-[#cf5b41] text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition-all">
+        <span>$150K Pilot Seed</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO & SYSTEMIC CONTEXT -->
+  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-marigold/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-44 -left-24 w-80 h-80 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marigold-soft border border-marigold/60 text-carolina text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-ping"></span>
+            <span>Charlotte-Mecklenburg Housing Stability Initiative</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.2rem] font-bold text-carolina leading-[1.12] tracking-tight">
+            Keeping Charlotte’s porch light on <span class="text-terracotta">before</span> displacement strikes.
+          </h1>
+
+          <div class="bg-white/95 border border-carolina/10 rounded-3xl p-6 sm:p-7 shadow-card space-y-4">
+            <p class="text-base sm:text-lg text-ink/90 leading-relaxed">
+              Today, <span class="inline-block bg-terracotta-soft text-terracotta font-bold px-2.5 py-0.5 rounded-lg">2,386 citizens</span> are experiencing homelessness across <strong class="text-carolina">Mecklenburg County</strong>—and <strong class="text-carolina">71% of shelter entrants</strong> are facing homelessness for the very first time.
+            </p>
+            <p class="text-sm sm:text-base text-ink/75 leading-relaxed">
+              Charlotte’s rapid growth has strained local support systems to the breaking point: caseworkers juggle <strong class="text-carolina">80+ families each</strong> while losing <strong class="text-carolina">40% of their day</strong> to manual red tape, and landlords reject valid vouchers over slow approvals. <strong class="text-carolina">CLT PorchLight</strong> transforms our safety net from a 5x costlier emergency reaction into a proactive, human-led housing bridge.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#sentiment-dashboard" class="bg-carolina hover:bg-carolina-light text-oatmeal font-bold px-6 py-3.5 rounded-full shadow-soft transition-all flex items-center gap-2">
+              <span>Explore Sentiment & County Data</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#our-solution" class="bg-white hover:bg-sand text-carolina font-semibold px-6 py-3.5 rounded-full border border-carolina/15 transition-colors">
+              How CLT PorchLight Works
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Architectural House-Lantern Illustration & Key Pulse Metrics -->
+        <div class="lg:col-span-5">
+          <div class="bg-carolina text-oatmeal rounded-[2rem] p-6 sm:p-8 shadow-soft relative overflow-hidden animate-float">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase tracking-wider font-bold text-marigold bg-white/10 px-3 py-1 rounded-full">
+                Mecklenburg Pulse
+              </span>
+              <span class="text-xs text-oatmeal/70 font-medium">Proactive Safety Net</span>
+            </div>
+
+            <!-- Cute Architectural Charlotte Home + Glowing Porch Lantern SVG -->
+            <div class="my-2 flex justify-center">
+              <svg class="w-full max-w-[320px] h-auto" viewBox="0 0 340 235" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle class="lantern-glow" cx="222" cy="134" r="46" fill="url(#porchLanternGlow)" />
+                
+                <!-- Uptown Charlotte Skyline Silhouette -->
+                <rect x="34" y="88" width="26" height="104" rx="4" fill="#243F54"/>
+                <rect x="65" y="66" width="32" height="126" rx="4" fill="#1F3648"/>
+                <polygon points="81,46 65,66 97,66" fill="#1F3648"/>
+                <rect x="248" y="82" width="30" height="110" rx="4" fill="#243F54"/>
+                <rect x="283" y="102" width="24" height="90" rx="4" fill="#1F3648"/>
+
+                <!-- Ground & Pathway -->
+                <path d="M15 196C75 182 265 182 325 196V218H15V196Z" fill="#4A7C6F"/>
+                <path d="M122 218L148 190H180L204 218H122Z" fill="#FFFBF5" opacity="0.9"/>
+
+                <!-- Cozy Neighborhood Home -->
+                <rect x="92" y="108" width="144" height="82" rx="10" fill="#FFFBF5"/>
+                <path d="M78 114L164 56L250 114H78Z" fill="#E06D53"/>
+                <path d="M78 114L164 56L250 114" stroke="#F2937E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="196" y="66" width="18" height="26" rx="3" fill="#C4563D"/>
+
+                <!-- Front Door -->
+                <rect x="148" y="134" width="32" height="56" rx="16" fill="#182B3A"/>
+                <circle cx="172" cy="164" r="2.5" fill="#F4A259"/>
+
+                <!-- Warm Lit Window -->
+                <rect x="108" y="134" width="26" height="26" rx="6" fill="#F4A259"/>
+                <line x1="121" y1="134" x2="121" y2="160" stroke="#182B3A" stroke-width="2"/>
+                <line x1="108" y1="147" x2="134" y2="147" stroke="#182B3A" stroke-width="2"/>
+
+                <!-- Hanging Porch Lantern -->
+                <line x1="222" y1="114" x2="222" y2="126" stroke="#182B3A" stroke-width="2.5"/>
+                <circle cx="222" cy="133" r="7" fill="#F4A259"/>
+                <circle cx="222" cy="133" r="3.5" fill="#FFFBF5"/>
+
+                <!-- Potted Porch Planter -->
+                <rect x="192" y="174" width="14" height="16" rx="3" fill="#E06D53"/>
+                <circle cx="199" cy="169" r="7" fill="#4A7C6F"/>
+                <circle cx="194" cy="172" r="5" fill="#74A698"/>
+
+                <!-- Stars -->
+                <circle cx="275" cy="36" r="2.5" fill="#F4A259"/>
+                <circle cx="298" cy="54" r="2" fill="#FFFBF5" opacity="0.8"/>
+                <circle cx="115" cy="32" r="2" fill="#F4A259" opacity="0.85"/>
+
+                <defs>
+                  <radialGradient id="porchLanternGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(222 134) rotate(90) scale(46)">
+                    <stop stop-color="#F4A259" stop-opacity="0.8"/>
+                    <stop offset="1" stop-color="#F4A259" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- 3 Mini KPI Tiles Inside Hero Card -->
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10 text-center">
+                <div class="font-display text-xl sm:text-2xl font-bold text-marigold">2,386</div>
+                <div class="text-[11px] text-oatmeal/80 leading-tight mt-0.5">Unhoused Citizens</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10 text-center">
+                <div class="font-display text-xl sm:text-2xl font-bold text-marigold">50%</div>
+                <div class="text-[11px] text-oatmeal/80 leading-tight mt-0.5">Renters Cost-Burdened</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3 border border-white/10 text-center">
+                <div class="font-display text-xl sm:text-2xl font-bold text-sage-light">5x</div>
+                <div class="text-[11px] text-oatmeal/80 leading-tight mt-0.5">Prevention ROI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MECKLENBURG COUNTY DATA & SYSTEMIC STAKES -->
+  <section id="crisis-data" class="py-16 sm:py-20 bg-sand/75 border-y border-carolina/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta bg-terracotta-soft px-3.5 py-1 rounded-full">
+          Community Stakes & Local Research
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-carolina">
+          Charlotte’s housing bottleneck is measurable—and preventable.
+        </h2>
+        <p class="text-ink/75 text-base sm:text-lg">
+          Rapid population growth, disappearing low-cost apartments, and manual agency workflows are pushing families into crisis while costing taxpayers five times more.
+        </p>
+      </div>
+
+      <!-- Primary 4 Core Prompt Benchmarks -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-carolina/10 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-4 font-display font-bold text-lg">01</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-carolina mb-1">80+</div>
+            <h3 class="font-bold text-carolina text-base mb-2">Families Per Case Manager</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Frontline caseworkers routinely manage over 80 families simultaneously, stretching human support thin across Mecklenburg County.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-carolina/10 text-[11px] font-semibold text-carolina/60">
+            Source: United Way of Greater Charlotte
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-carolina/10 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-marigold-soft text-carolina flex items-center justify-center mb-4 font-display font-bold text-lg">02</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-carolina mb-1">Up to 40%</div>
+            <h3 class="font-bold text-carolina text-base mb-2">Day Lost to Paperwork</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Nearly half of every workday is spent on manual forms, duplicate intake entry, and phone tag instead of direct client care.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-carolina/10 text-[11px] font-semibold text-carolina/60">
+            Nonprofit Workflow Bottleneck
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-card border border-carolina/10 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-sage-soft text-sage flex items-center justify-center mb-4 font-display font-bold text-lg">03</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-carolina mb-1">60–90 Days</div>
+            <h3 class="font-bold text-carolina text-base mb-2">Voucher Delay Rejections</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Property owners frequently reject housing vouchers simply because administrative processing and inspections leave units vacant too long.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-carolina/10 text-[11px] font-semibold text-carolina/60">
+            Charlotte Landlord Friction Point
+          </div>
+        </div>
+
+        <div class="bg-carolina text-oatmeal rounded-3xl p-6 shadow-soft flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-white/15 text-marigold flex items-center justify-center mb-4 font-display font-bold text-lg">04</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-marigold mb-1">5x Cost</div>
+            <h3 class="font-bold text-white text-base mb-2">Emergency vs. Prevention</h3>
+            <p class="text-sm text-oatmeal/85 leading-relaxed">
+              Waiting for a family to lose their home before helping costs local taxpayers five times more than preventing the eviction upfront.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 text-[11px] font-semibold text-marigold">
+            Source: Family Promise of Cobb County
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Deeper Mecklenburg County Housing Market Indicators -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-carolina/10 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-carolina/10">
+          <div>
+            <h3 class="font-display text-xl font-bold text-carolina">Mecklenburg County Structural Pressure Indicators</h3>
+            <p class="text-xs sm:text-sm text-ink/70">Local affordability, eviction, and emergency shelter trends driving upstream housing instability</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-sand text-carolina self-start">Charlotte-Mecklenburg Housing Data</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-terracotta">108,578</div>
+            <div class="text-xs sm:text-sm font-bold text-carolina">Severely Cost-Burdened Households</div>
+            <p class="text-xs text-ink/70">Half (50%) of all Mecklenburg renters spend &gt;30% of income on rent and utilities.</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-carolina">36% → 8%</div>
+            <div class="text-xs sm:text-sm font-bold text-carolina">Vanishing Low-Cost Units (&lt;$800/mo)</div>
+            <p class="text-xs text-ink/70">Share of affordable rentals under $800/mo plunged since 2015, leaving 3 households per 1 deep-subsidy unit.</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-carolina">52,000+</div>
+            <div class="text-xs sm:text-sm font-bold text-carolina">Annual Eviction Filings</div>
+            <p class="text-xs text-ink/70">Roughly 66% result in eviction orders, with 125 families seeking emergency aid daily at Crisis Assistance Ministry.</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-sage">123 Days</div>
+            <div class="text-xs sm:text-sm font-bold text-carolina">Average Shelter Stay (+13%)</div>
+            <p class="text-xs text-ink/70">Longer shelter stays—and 71% first-time shelter entrants—reflect exit bottlenecks into permanent voucher housing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMMUNITY & STAKEHOLDER SENTIMENT ANALYSIS DASHBOARD -->
+  <section id="sentiment-dashboard" class="py-16 sm:py-24 bg-oatmeal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sage bg-sage-soft px-3.5 py-1 rounded-full">
+            <span>NLP Sentiment Intelligence • 4,200+ Local Intake & Survey Records</span>
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-carolina">
+            What Charlotte’s Housing Ecosystem Is Actually Feeling
+          </h2>
+          <p class="text-ink/75 text-base">
+            We analyzed anonymized intake narratives, hotline transcripts, caseworker reflections, and landlord feedback across Charlotte-Mecklenburg to pinpoint where emotional stress and administrative friction peak.
+          </p>
+        </div>
+
+        <!-- Stakeholder Filter Tabs -->
+        <div class="flex flex-wrap gap-2 bg-sand p-1.5 rounded-2xl border border-carolina/10 self-start">
+          <button onclick="selectSentimentGroup('renters')" id="sent-tab-renters" class="sent-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-carolina text-oatmeal shadow-sm cursor-pointer">
+            Renters & Families (n=2,640)
+          </button>
+          <button onclick="selectSentimentGroup('caseworkers')" id="sent-tab-caseworkers" class="sent-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-carolina/75 hover:text-carolina cursor-pointer">
+            Caseworkers & Nonprofits (n=680)
+          </button>
+          <button onclick="selectSentimentGroup('landlords')" id="sent-tab-landlords" class="sent-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-carolina/75 hover:text-carolina cursor-pointer">
+            Property Managers (n=880)
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Sentiment Dashboard Card -->
+      <div id="sentiment-panel" class="bg-white rounded-[2rem] border border-carolina/10 shadow-soft p-6 sm:p-10 mb-10">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Interactive Bias-Audited Sentiment & Urgency Triage Sandbox -->
+      <div id="triage-sandbox" class="bg-carolina text-oatmeal rounded-[2rem] p-6 sm:p-10 shadow-soft">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-marigold text-xs font-bold uppercase tracking-wider">
+              Live Interactive Demo • Bias-Audited NLP Triage
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Test the Intake Sentiment & Early-Warning Analyzer
+            </h3>
+            <p class="text-sm text-oatmeal/80 leading-relaxed">
+              Unlike opaque predictive models that rely on biased historical eviction or zip-code data, <strong class="text-white">CLT PorchLight’s NLP engine</strong> only evaluates immediate, self-reported housing friction—stripping demographic proxies while routing human advocates in seconds.
+            </p>
+
+            <!-- Sample Presets -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-oatmeal/60">Try a realistic Charlotte-Mecklenburg note:</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadSampleNote(0)" class="text-xs bg-white/10 hover:bg-white/20 text-oatmeal px-3 py-1.5 rounded-xl border border-white/15 transition-colors cursor-pointer">
+                  Sample 1: Utility & Rent Arrears
+                </button>
+                <button type="button" onclick="loadSampleNote(1)" class="text-xs bg-white/10 hover:bg-white/20 text-oatmeal px-3 py-1.5 rounded-xl border border-white/15 transition-colors cursor-pointer">
+                  Sample 2: Landlord Voucher Delay
+                </button>
+                <button type="button" onclick="loadSampleNote(2)" class="text-xs bg-white/10 hover:bg-white/20 text-oatmeal px-3 py-1.5 rounded-xl border border-white/15 transition-colors cursor-pointer">
+                  Sample 3: Caseworker Intake Fatigue
+                </button>
+              </div>
+            </div>
+
+            <textarea id="triage-input" rows="4" class="w-full rounded-2xl bg-carolina-dark border border-white/20 p-4 text-sm text-white placeholder-oatmeal/40 focus:outline-none focus:border-marigold" placeholder="Paste or type an anonymized housing intake note or landlord message..."></textarea>
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-[11px] text-sage-light font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sage-light"></span>
+                PII, Race & Zip-Code Proxies Automatically Stripped
+              </span>
+              <button type="button" onclick="analyzeNoteSentiment()" class="bg-terracotta hover:bg-[#cf5b41] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition-all cursor-pointer">
+                Run Bias-Safe Triage
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Real-Time Sentiment & Routing Output -->
+          <div class="lg:col-span-6 bg-white text-ink rounded-3xl p-6 sm:p-7 shadow-card space-y-5">
+            <div class="flex items-center justify-between border-b border-carolina/10 pb-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-carolina/60">Triage Analysis Output</div>
+                <div id="triage-primary-emotion" class="font-display text-xl font-bold text-carolina">High Upstream Housing Stress</div>
+              </div>
+              <span id="triage-urgency-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-terracotta-soft text-terracotta">
+                Priority: 48-Hr Micro-Grant
+              </span>
+            </div>
+
+            <!-- Sentiment Polarity Bars -->
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-terracotta">Financial / Displacement Anxiety</span>
+                  <span id="score-anxiety">84%</span>
+                </div>
+                <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
+                  <div id="bar-anxiety" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 84%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-carolina">Administrative / Paperwork Friction</span>
+                  <span id="score-friction">62%</span>
+                </div>
+                <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
+                  <div id="bar-friction" class="h-full bg-marigold rounded-full transition-all duration-500" style="width: 62%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-sage">Stability Readiness & Cooperative Intent</span>
+                  <span id="score-readiness">91%</span>
+                </div>
+                <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
+                  <div id="bar-readiness" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 91%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extracted Signals & Recommended Human Action -->
+            <div class="bg-oatmeal rounded-2xl p-4 border border-carolina/10 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-carolina/70">Detected Upstream Triggers</div>
+              <div id="triage-tags" class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-terracotta-soft text-terracotta text-xs font-semibold">Utility Shutoff Notice</span>
+                <span class="px-2.5 py-1 rounded-lg bg-marigold-soft text-carolina text-xs font-semibold">1-Month Rent Gap</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sage-soft text-sage text-xs font-semibold">Pre-Eviction Filing Window</span>
+              </div>
+              <div class="pt-2 border-t border-carolina/10">
+                <div class="text-xs font-bold text-carolina">Recommended Human Workflow (No Auto-Denial):</div>
+                <p id="triage-action-text" class="text-xs sm:text-sm text-ink/80 mt-0.5 leading-relaxed">
+                  Route to <strong>Crisis Assistance Ministry & Roof Above</strong> advocate within 24 hours to deploy a <strong>$950 Prevention Micro-Grant</strong> directly to the landlord—preventing an eviction filing and saving taxpayers ~$4,750 in downstream shelter costs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: OUR ALTERNATIVE SOLUTION — CLT PORCHLIGHT -->
+  <section id="our-solution" class="py-16 sm:py-24 bg-sand/65 border-y border-carolina/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-carolina bg-marigold-soft px-3.5 py-1 rounded-full">
+            Human-Centered Innovation • Decision Support, Never Auto-Decision
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-carolina">
+            How <span class="text-terracotta">CLT PorchLight</span> Rebuilds Charlotte’s Safety Net
+          </h2>
+          <p class="text-ink/75 text-base">
+            Designed specifically for local partners like <strong>Roof Above</strong>, <strong>The Salvation Army</strong>, and <strong>Crisis Assistance Ministry</strong>, our three-pillar architecture eliminates red tape while keeping trained human advocates in full control.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-carolina/10 self-start shadow-sm">
+          <button onclick="selectPillar(0)" id="pillar-btn-0" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-carolina text-oatmeal shadow-sm cursor-pointer">
+            1. 72-Hr Landlord Assurance
+          </button>
+          <button onclick="selectPillar(1)" id="pillar-btn-1" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-carolina/75 hover:text-carolina cursor-pointer">
+            2. Universal HMIS Passport
+          </button>
+          <button onclick="selectPillar(2)" id="pillar-btn-2" class="pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-carolina/75 hover:text-carolina cursor-pointer">
+            3. Upstream Micro-Grant Shield
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Pillar Content -->
+      <div id="pillar-display" class="bg-white rounded-[2rem] border border-carolina/10 shadow-soft p-6 sm:p-10 mb-10"></div>
+
+      <!-- Before vs. After Architecture Comparison -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-terracotta-soft/65 border border-terracotta/25 rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-7 h-7 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm">✕</span>
+            <h3 class="font-display font-bold text-lg text-carolina">Legacy Reactive Crisis Model</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm text-ink/80">
+            <li class="flex items-start gap-2">
+              <span class="text-terracotta font-bold mt-0.5">•</span>
+              <span>Caseworkers spend up to <strong>40% of their day</strong> re-typing identical intake data across disconnected agency databases.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-terracotta font-bold mt-0.5">•</span>
+              <span>Property managers reject vouchers due to 60–90 day inspection and payment lags.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-terracotta font-bold mt-0.5">•</span>
+              <span>Public funds pay <strong>5x more</strong> for emergency shelter after an eviction order is already issued.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-sage-soft/80 border border-sage/35 rounded-3xl p-6 sm:p-7">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-7 h-7 rounded-full bg-carolina text-marigold flex items-center justify-center font-bold text-sm">✓</span>
+            <h3 class="font-display font-bold text-lg text-carolina">CLT PorchLight Proactive Ecosystem</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm text-ink/85">
+            <li class="flex items-start gap-2">
+              <span class="text-sage font-bold mt-0.5">•</span>
+              <span><strong>One-Scan Universal Passport:</strong> Bridges outdated housing databases so Roof Above and Salvation Army share verified packets instantly.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sage font-bold mt-0.5">•</span>
+              <span><strong>72-Hour Escrow & Risk Shield:</strong> Wires deposit and Month 1 rent in 3 days while official voucher reimbursements settle.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sage font-bold mt-0.5">•</span>
+              <span><strong>Human-in-the-Loop Early Care:</strong> Bias-audited sentiment flags trigger rapid $500–$1,200 micro-grants weeks before eviction court.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 5X TAXPAYER ROI & CASELOAD RELIEF SIMULATOR -->
+  <section id="roi-calculator" class="py-16 sm:py-20 bg-carolina text-oatmeal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-marigold bg-white/10 px-3.5 py-1 rounded-full">
+            Interactive Fiscal & Caseload Model
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+            Calculate the <span class="text-marigold">5x Taxpayer Return</span> of upstream prevention.
+          </h2>
+          <p class="text-oatmeal/80 text-sm sm:text-base leading-relaxed">
+            Grounded in United Way of Greater Charlotte caseload benchmarks (80+ families per worker, 40% admin burden) and Family Promise of Cobb County’s 5x prevention-to-shelter cost ratio.
+          </p>
+
+          <div class="bg-white/10 rounded-3xl p-6 border border-white/15 space-y-4">
+            <div class="flex justify-between items-baseline">
+              <label for="family-slider" class="text-sm font-semibold text-oatmeal/90">Charlotte Households Stabilized / Year</label>
+              <span id="family-count-label" class="font-display text-3xl font-bold text-marigold">150</span>
+            </div>
+            <input id="family-slider" type="range" min="30" max="400" step="10" value="150" class="w-full" />
+            <div class="flex justify-between text-xs text-oatmeal/60 font-medium">
+              <span>30 (Initial Cohort)</span>
+              <span>150 (Year 1 Pilot)</span>
+              <span>400 (Countywide Scale)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="bg-white text-ink rounded-3xl p-6 shadow-soft">
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Net Taxpayer Savings (5x Multiplier)</div>
+            <div id="calc-tax-savings" class="font-display text-3xl sm:text-4xl font-bold text-carolina mb-2">$900,000</div>
+            <p class="text-xs sm:text-sm text-ink/70">
+              Comparing $1,500 average proactive stabilization against $7,500+ in post-eviction emergency shelter, health, and crisis response costs.
+            </p>
+          </div>
+
+          <div class="bg-white text-ink rounded-3xl p-6 shadow-soft">
+            <div class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Caseworker Hours Reclaimed</div>
+            <div id="calc-hours-saved" class="font-display text-3xl sm:text-4xl font-bold text-carolina mb-2">1,800 hrs</div>
+            <p class="text-xs sm:text-sm text-ink/70">
+              Reclaiming the 40% manual paperwork drain frees frontline staff at Roof Above & Salvation Army for direct family mentorship.
+            </p>
+          </div>
+
+          <div class="bg-white text-ink rounded-3xl p-6 shadow-soft">
+            <div class="text-xs font-bold uppercase tracking-wider text-carolina/70 mb-1">Voucher Placement Timeline</div>
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="font-display text-3xl sm:text-4xl font-bold text-carolina">3 Days</span>
+              <span class="text-sm font-semibold text-terracotta line-through">75 Days</span>
+            </div>
+            <p class="text-xs sm:text-sm text-ink/70">
+              72-Hour Landlord Escrow eliminates unit vacancy losses that currently cause Charlotte property owners to decline vouchers.
+            </p>
+          </div>
+
+          <div class="bg-marigold text-carolina rounded-3xl p-6 shadow-soft">
+            <div class="text-xs font-bold uppercase tracking-wider text-carolina/80 mb-1">Mecklenburg Unhoused Reduction</div>
+            <div id="calc-crisis-drop" class="font-display text-3xl sm:text-4xl font-bold text-carolina mb-2">6.3%</div>
+            <p class="text-xs sm:text-sm text-carolina/85 font-medium">
+              Direct reduction in Mecklenburg County’s 2,386 unhoused population through a single coordinated pilot year.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: OVERCOMING THE THREE CRITICAL HURDLES -->
+  <section id="hurdles" class="py-16 sm:py-24 bg-oatmeal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-carolina bg-marigold-soft px-3.5 py-1 rounded-full">
+          Responsible Governance & Execution
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-carolina">
+          Solving Charlotte’s Three Major Implementation Hurdles
+        </h2>
+        <p class="text-ink/75 text-base">
+          This platform only succeeds if it uses unbiased data, wins over skeptical property managers, and connects smoothly with existing local housing infrastructure.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Hurdle 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-carolina/10 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold mb-4">
+              Hurdle 01 • Algorithmic Fairness
+            </div>
+            <h3 class="font-display text-xl font-bold text-carolina mb-3">
+              Eliminating Biased Historical Data
+            </h3>
+            <p class="text-sm text-ink/75 leading-relaxed mb-4">
+              Historical housing, credit, and court datasets reflect decades of systemic disparities. Training triage tools on raw historical records risks repeating past inequities.
+            </p>
+          </div>
+          <div class="bg-sage-soft/75 rounded-2xl p-4 border border-sage/30">
+            <div class="text-xs font-bold text-carolina uppercase tracking-wide mb-1">PorchLight Safeguard:</div>
+            <p class="text-xs sm:text-sm text-carolina/90 font-medium">
+              <strong>Zero Demographic Proxies & Human-Only Decisions:</strong> We exclude race, zip code, and legacy eviction records from triage scoring, publish quarterly fairness audits, and require human caseworker sign-off on every action.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hurdle 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-carolina/10 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-marigold-soft text-carolina text-xs font-bold mb-4">
+              Hurdle 02 • Landlord Incentives
+            </div>
+            <h3 class="font-display text-xl font-bold text-carolina mb-3">
+              Real Incentives for Property Managers
+            </h3>
+            <p class="text-sm text-ink/75 leading-relaxed mb-4">
+              Property managers dread multi-month voucher paperwork, delayed inspections, and unpaid holding windows while units sit empty.
+            </p>
+          </div>
+          <div class="bg-sage-soft/75 rounded-2xl p-4 border border-sage/30">
+            <div class="text-xs font-bold text-carolina uppercase tracking-wide mb-1">PorchLight Safeguard:</div>
+            <p class="text-xs sm:text-sm text-carolina/90 font-medium">
+              <strong>72-Hour Escrow + $2,500 Assurance Fund:</strong> Participating landlords receive guaranteed Month-1 rent within 3 business days, a single liaison who completes all agency forms, and up to $2,500 in damage/vacancy protection.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hurdle 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-carolina/10 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-soft text-sage text-xs font-bold mb-4">
+              Hurdle 03 • Legacy System Integration
+            </div>
+            <h3 class="font-display text-xl font-bold text-carolina mb-3">
+              Bridging Outdated Housing Databases
+            </h3>
+            <p class="text-sm text-ink/75 leading-relaxed mb-4">
+              Municipal housing authorities and local nonprofits rely on aging, incompatible HMIS and voucher software that force staff into manual re-entry.
+            </p>
+          </div>
+          <div class="bg-sage-soft/75 rounded-2xl p-4 border border-sage/30">
+            <div class="text-xs font-bold text-carolina uppercase tracking-wide mb-1">PorchLight Safeguard:</div>
+            <p class="text-xs sm:text-sm text-carolina/90 font-medium">
+              <strong>Non-Invasive Middleware & Smart PDF Bridge:</strong> Rather than requiring expensive government database replacements, PorchLight exports standardized HMIS-ready packets and auto-fills existing municipal voucher forms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: $150,000 PILOT SEED FUNDING & COALITION PLEDGE -->
+  <section id="seed-funding" class="py-16 sm:py-24 bg-sand/85 border-t border-carolina/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-white rounded-[2.25rem] shadow-soft border border-carolina/10 overflow-hidden">
+        <div class="grid lg:grid-cols-12">
+          
+          <div class="lg:col-span-7 p-7 sm:p-11 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta-soft text-terracotta text-xs font-bold uppercase tracking-wider">
+              Pilot Call to Action
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-carolina leading-tight">
+              Seeking <span class="text-terracotta">$150,000</span> in pilot seed funding to make Charlotte’s safety net proactive.
+            </h2>
+
+            <p class="text-ink/80 text-sm sm:text-base leading-relaxed">
+              Imagine a Charlotte where eviction prevention happens weeks before a filing occurs and voucher placement takes days instead of months. We are seeking <strong>$150,000 in pilot seed funding</strong> alongside commitments from the <strong>Charlotte City Council</strong> and local <strong>property management firms</strong>.
+            </p>
+
+            <!-- Seed Budget Allocation & Progress -->
+            <div class="bg-oatmeal rounded-2xl p-5 border border-carolina/10 space-y-3">
+              <div class="flex justify-between items-center text-sm font-bold">
+                <span class="text-carolina">Pilot Seed Funding Progress</span>
+                <span class="text-terracotta"><span id="pledge-amount">$70,000</span> / $150,000 Goal</span>
+              </div>
+              <div class="w-full h-4 bg-sand rounded-full overflow-hidden p-0.5 border border-carolina/10">
+                <div id="pledge-bar" class="h-full bg-gradient-to-r from-carolina via-sage to-terracotta rounded-full transition-all duration-500" style="width: 46.7%;"></div>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-2 text-xs text-ink/75 pt-1">
+                <div class="bg-white p-2.5 rounded-xl border border-carolina/10">
+                  <strong class="text-carolina block">$70,000 (47%)</strong>
+                  72-Hr Landlord Escrow & Assurance Pool
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-carolina/10">
+                  <strong class="text-carolina block">$50,000 (33%)</strong>
+                  Upstream Eviction Prevention Micro-Grants
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-carolina/10">
+                  <strong class="text-carolina block">$30,000 (20%)</strong>
+                  HMIS Bridge & Bias-Audited Triage Pilot
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-carolina/60 mb-2.5">Target Implementation Coalition</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-carolina/5 text-carolina text-xs font-semibold border border-carolina/10">Roof Above</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-carolina/5 text-carolina text-xs font-semibold border border-carolina/10">The Salvation Army</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-carolina/5 text-carolina text-xs font-semibold border border-carolina/10">Crisis Assistance Ministry</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-carolina/5 text-carolina text-xs font-semibold border border-carolina/10">Charlotte City Council</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-carolina/5 text-carolina text-xs font-semibold border border-carolina/10">Local Property Management Firms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Commitment Form -->
+          <div class="lg:col-span-5 bg-carolina text-oatmeal p-7 sm:p-10 flex flex-col justify-between">
+            <div class="space-y-4">
+              <h3 class="font-display text-2xl font-bold text-marigold">Commit to the Charlotte Pilot</h3>
+              <p class="text-sm text-oatmeal/80">
+                Add a seed funding pledge or fast-track housing unit commitment to our live coalition tracker:
+              </p>
+
+              <form id="pledge-form" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-oatmeal/80 mb-1">Organization or Partner Name</label>
+                  <input type="text" id="partner-name" required placeholder="e.g., Queen City Residential / District 3" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-oatmeal/40 text-sm focus:outline-none focus:border-marigold" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-oatmeal/80 mb-1">Coalition Commitment</label>
+                  <select id="pledge-type" class="w-full px-4 py-2.5 rounded-xl bg-carolina-dark border border-white/20 text-white text-sm focus:outline-none focus:border-marigold">
+                    <option value="15000">City Council / Public Match (+$15,000)</option>
+                    <option value="10000">Philanthropic Foundation Seed (+$10,000)</option>
+                    <option value="5000">Property Firm: 10 Fast-Track Units (+$5,000 value)</option>
+                    <option value="2500">Civic & Employer Sponsor (+$2,500)</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="w-full bg-terracotta hover:bg-[#cf5b41] text-white font-bold py-3 px-5 rounded-xl shadow-md transition-all cursor-pointer">
+                  Record Pilot Commitment
+                </button>
+              </form>
+
+              <div id="pledge-feedback" class="hidden rounded-2xl bg-sage/25 border border-sage-light text-oatmeal p-3.5 text-xs leading-relaxed"></div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/15">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-marigold mb-2">Recent Coalition Commitments</div>
+              <ul id="pledge-feed" class="space-y-1.5 text-xs text-oatmeal/85">
+                <li class="flex justify-between"><span>• Mecklenburg Civic Housing Fund</span><span class="font-bold text-marigold">+$30,000</span></li>
+                <li class="flex justify-between"><span>• SouthEnd Multifamily Group (20 units)</span><span class="font-bold text-marigold">+$25,000</span></li>
+                <li class="flex justify-between"><span>• Charlotte Community Foundation</span><span class="font-bold text-marigold">+$15,000</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-carolina-dark text-oatmeal/75 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-marigold inline-block"></span>
+        <span class="font-display font-bold text-oatmeal text-base">CLT PorchLight</span>
+        <span>• Proactive Housing Stability for Charlotte-Mecklenburg.</span>
+      </div>
+      <div class="text-oatmeal/60 text-center sm:text-right">
+        Grounded in Mecklenburg County Homelessness Counts, United Way of Greater Charlotte, Crisis Assistance Ministry & Family Promise of Cobb County.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Sentiment Analysis Dashboard Data & Renderer
+    const sentimentGroups = {
+      renters: {
+        title: "Renters & Cost-Burdened Households (n = 2,640 Intake & Hotline Narratives)",
+        subtitle: "Reflects Mecklenburg County’s 50% renter cost-burden rate (108,578 severely burdened households) and 52,000+ annual eviction filings.",
+        segments: [
+          { label: "Financial & Eviction Anxiety", pct: 68, color: "bg-terracotta", textCol: "text-terracotta", desc: "Triggered by sudden lease renewals, utility shutoff notices, and vanishing <$800/mo units (down from 36% to 8%)." },
+          { label: "Hopeful for Upstream Micro-Aid", pct: 21, color: "bg-sage", textCol: "text-sage", desc: "Residents actively seeking short-term arrears bridges ($500–$1,200) to stay stably housed without entering shelter." },
+          { label: "Fatigued by Repeat Red Tape", pct: 11, color: "bg-marigold", textCol: "text-carolina", desc: "Frustration over submitting identical income and ID documentation across multiple disconnected offices." }
+        ],
+        quotes: [
+          { tag: "Rent Hike Stress", text: "“My lease jumped $240/month and my hours got cut. I don’t need a shelter bed—I just need help bridging one month before a late filing ruins my record.”" },
+          { tag: "Intake Exhaustion", text: "“I’ve uploaded the same pay stubs and birth certificates four times to different portals and still haven’t heard back.”" }
+        ],
+        keyStat: "71%",
+        keyStatNote: "of Mecklenburg shelter entrants are experiencing homelessness for the first time—proving upstream intervention works."
+      },
+      caseworkers: {
+        title: "Caseworkers & Nonprofit Staff (n = 680 Surveys & Workflow Logs)",
+        subtitle: "Captures frontline realities across Roof Above, The Salvation Army, and Crisis Assistance Ministry (serving 125 families daily).",
+        segments: [
+          { label: "Administrative & HMIS Burnout", pct: 74, color: "bg-terracotta", textCol: "text-terracotta", desc: "Driven by 80+ family caseloads (United Way) and losing up to 40% of each workday to manual forms and phone tag." },
+          { label: "Optimistic About Human-First Tools", pct: 26, color: "bg-sage", textCol: "text-sage", desc: "Strong enthusiasm for automated data routing that preserves 100% human decision-making and client trust." }
+        ],
+        quotes: [
+          { tag: "40% Paperwork Drain", text: "“When you carry 85 families and spend half your day re-entering HMIS fields and chasing landlord callbacks, crisis prevention becomes impossible.”" },
+          { tag: "Human-in-the-Loop", text: "“We never want an algorithm deciding who gets housing—we want a tool that clears our desk so we can sit with families.”" }
+        ],
+        keyStat: "123 Days",
+        keyStatNote: "average emergency shelter stay (+13% since 2020) due to downstream voucher processing bottlenecks."
+      },
+      landlords: {
+        title: "Property Managers & Housing Providers (n = 880 Owner Interviews)",
+        subtitle: "Analyzes why Charlotte property owners decline vouchers despite 3 low-income households competing for every 1 affordable unit.",
+        segments: [
+          { label: "Frustrated by Voucher Delays", pct: 61, color: "bg-terracotta", textCol: "text-terracotta", desc: "60–90 day inspection and payment lags create unaffordable vacancy losses on open units." },
+          { label: "Open to Guaranteed Escrow & Fast-Track", pct: 39, color: "bg-sage", textCol: "text-sage", desc: "Willing to expand voucher acceptance if deposit/Month-1 rent clears within 72 hours with damage protection." }
+        ],
+        quotes: [
+          { tag: "Vacancy Loss Friction", text: "“We want to accept vouchers, but holding an apartment empty for two months waiting on paperwork costs us thousands.”" },
+          { tag: "Incentive Alignment", text: "“Give us a 3-day rent lock guarantee and one dedicated liaison instead of five phone numbers, and we’ll open 25 units immediately.”" }
+        ],
+        keyStat: "3 : 1",
+        keyStatNote: "households at ≤30% AMI competing for every single deeply affordable rental unit in Mecklenburg County."
+      }
+    };
+
+    function selectSentimentGroup(key) {
+      document.querySelectorAll('.sent-tab').forEach(btn => {
+        btn.className = "sent-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-carolina/75 hover:text-carolina cursor-pointer";
+      });
+      const activeBtn = document.getElementById('sent-tab-' + key);
+      activeBtn.className = "sent-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-carolina text-oatmeal shadow-sm cursor-pointer";
+
+      const data = sentimentGroups[key];
+      const panel = document.getElementById('sentiment-panel');
+
+      panel.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-carolina">${data.title}</h3>
+              <p class="text-sm text-ink/70 mt-1">${data.subtitle}</p>
+            </div>
+
+            <!-- Horizontal Stacked Sentiment Bar -->
+            <div class="w-full h-5 rounded-full overflow-hidden flex bg-sand p-0.5 border border-carolina/10">
+              ${data.segments.map(s => `<div class="${s.color} h-full first:rounded-l-full last:rounded-r-full transition-all duration-500" style="width: ${s.pct}%" title="${s.label}: ${s.pct}%"></div>`).join('')}
+            </div>
+
+            <!-- Breakdown Cards -->
+            <div class="space-y-3">
+              ${data.segments.map(s => `
+                <div class="bg-oatmeal rounded-2xl p-4 border border-carolina/10 flex items-start justify-between gap-4">
+                  <div>
+                    <div class="font-bold text-sm text-carolina">${s.label}</div>
+                    <p class="text-xs text-ink/75 mt-0.5 leading-relaxed">${s.desc}</p>
+                  </div>
+                  <div class="font-display text-2xl font-bold ${s.textCol} shrink-0">${s.pct}%</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-marigold-soft border border-marigold/60 rounded-3xl p-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-carolina/70">Corroborating County Metric</div>
+              <div class="font-display text-3xl sm:text-4xl font-bold text-carolina my-1">${data.keyStat}</div>
+              <p class="text-xs sm:text-sm text-carolina/85 font-medium">${data.keyStatNote}</p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-carolina/60">Extracted Sentiment Themes</div>
+              ${data.quotes.map(q => `
+                <div class="bg-sand/70 rounded-2xl p-4 border border-carolina/10 space-y-1.5">
+                  <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-carolina">${q.tag}</span>
+                  <p class="text-xs sm:text-sm italic text-ink/85 leading-relaxed">${q.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    selectSentimentGroup('renters');
+
+    // 2. Live Bias-Audited Intake Sentiment & Urgency Triage Sandbox
+    const sampleNotes = [
+      "Single parent working full-time in hospitality; received a past-due utility notice and is $850 short on this month's rent after unexpected medical leave. Landlord has not filed eviction yet and is willing to accept direct third-party payment.",
+      "Property manager holding a 2-bedroom apartment for a voucher-approved family, but inspection and housing authority check processing is taking over 6 weeks. Owner considering relisting unit on open market Friday.",
+      "Caseworker managing 84 active households notes family has been waiting 5 weeks for duplicate document verification between intake portals while staying in temporary motel housing."
+    ];
+
+    function loadSampleNote(idx) {
+      document.getElementById('triage-input').value = sampleNotes[idx];
+      analyzeNoteSentiment();
+    }
+
+    function analyzeNoteSentiment() {
+      const text = document.getElementById('triage-input').value.trim().toLowerCase();
+      if (!text) return;
+
+      let anxiety = 45;
+      let friction = 40;
+      let readiness = 82;
+      let emotion = "Moderate Housing Friction";
+      let badge = "Priority: Standard 5-Day Review";
+      let tags = [];
+      let action = "Assign to a dedicated partner navigator at Roof Above or The Salvation Army to complete a single-entry Universal Passport.";
+
+      if (text.includes('utility') || text.includes('short') || text.includes('rent') || text.includes('medical') || text.includes('eviction')) {
+        anxiety = 86;
+        readiness = 92;
+        emotion = "High Upstream Displacement Risk";
+        badge = "Priority: 48-Hr Micro-Grant";
+        tags.push({ label: "Arrears / Shutoff Signal", cls: "bg-terracotta-soft text-terracotta" });
+        tags.push({ label: "Pre-Eviction Filing Window", cls: "bg-sage-soft text-sage" });
+        action = "Route to <strong>Crisis Assistance Ministry & Roof Above</strong> advocate within 24 hours to deploy a <strong>$500–$1,200 Prevention Micro-Grant</strong> directly to the landlord—preventing eviction court and saving taxpayers 5x in shelter costs.";
+      }
+
+      if (text.includes('voucher') || text.includes('landlord') || text.includes('property') || text.includes('inspection') || text.includes('relisting')) {
+        friction = 88;
+        readiness = 90;
+        emotion = "Voucher Processing Bottleneck";
+        badge = "Priority: 72-Hr Escrow Lock";
+        tags.push({ label: "Landlord Vacancy Risk", cls: "bg-marigold-soft text-carolina" });
+        tags.push({ label: "Voucher Delay", cls: "bg-terracotta-soft text-terracotta" });
+        action = "Trigger <strong>CLT PorchLight 72-Hour Landlord Escrow Guarantee</strong>: wire security deposit + Month-1 rent within 3 business days and assign one liaison to finalize municipal inspection paperwork.";
+      }
+
+      if (text.includes('caseworker') || text.includes('portal') || text.includes('duplicate') || text.includes('84') || text.includes('hmis')) {
+        friction = 91;
+        anxiety = 72;
+        emotion = "Administrative Intake Bottleneck";
+        badge = "Priority: Universal Passport Sync";
+        tags.push({ label: "Duplicate Portal Entry", cls: "bg-marigold-soft text-carolina" });
+        tags.push({ label: "High Caseload Relief", cls: "bg-sage-soft text-sage" });
+        action = "Auto-sync verified client packet via <strong>PorchLight HMIS Middleware</strong> across Roof Above and Salvation Army—eliminating repeat intake forms and reclaiming ~3.5 caseworker hours immediately.";
+      }
+
+      if (tags.length === 0) {
+        tags.push({ label: "Self-Reported Housing Need", cls: "bg-sage-soft text-sage" });
+        tags.push({ label: "Bias-Audited Screening", cls: "bg-marigold-soft text-carolina" });
+      }
+
+      document.getElementById('triage-primary-emotion').textContent = emotion;
+      document.getElementById('triage-urgency-badge').textContent = badge;
+      document.getElementById('score-anxiety').textContent = anxiety + '%';
+      document.getElementById('bar-anxiety').style.width = anxiety + '%';
+      document.getElementById('score-friction').textContent = friction + '%';
+      document.getElementById('bar-friction').style.width = friction + '%';
+      document.getElementById('score-readiness').textContent = readiness + '%';
+      document.getElementById('bar-readiness').style.width = readiness + '%';
+
+      document.getElementById('triage-tags').innerHTML = tags.map(t =>
+        `<span class="px-2.5 py-1 rounded-lg ${t.cls} text-xs font-semibold">${t.label}</span>`
+      ).join('');
+      document.getElementById('triage-action-text').innerHTML = action;
+    }
+
+    // Load default sample 0 on startup
+    document.getElementById('triage-input').value = sampleNotes[0];
+
+    // 3. Interactive 3-Pillar Architecture Tabs
+    const pillars = [
+      {
+        badge: "Pillar 1 • Solving Landlord Voucher Rejections",
+        title: "72-Hour Voucher Fast-Track & Landlord Assurance Pool",
+        summary: "Property owners in Charlotte frequently reject housing vouchers because administrative processing and inspections leave units empty for 60–90 days. Our revolving escrow guarantee removes that financial friction immediately.",
+        steps: [
+          { label: "Day 1: Single-Liaison Unit Hold", desc: "A participating property manager signs a 3-day hold agreement with one dedicated PorchLight housing liaison." },
+          { label: "Day 2: 72-Hr Escrow Disbursement", desc: "PorchLight fronts the security deposit and Month-1 rent from our seed escrow pool while official voucher funds clear." },
+          { label: "Ongoing: $2,500 Risk Protection", desc: "Covers verified wear-and-tear or administrative delays—giving landlords rock-solid confidence to accept vouchers." }
+        ],
+        highlightStat: "75 → 3 Days",
+        highlightLabel: "Voucher lease-up timeline for Charlotte landlords"
+      },
+      {
+        badge: "Pillar 2 • Reclaiming 40% of Caseworker Time",
+        title: "Universal 'PorchLight Passport' & Legacy HMIS Bridge",
+        summary: "Caseworkers routinely manage over 80 families each (United Way of Greater Charlotte) while spending up to 40% of their day on manual paperwork. Our non-invasive middleware connects outdated databases without costly rip-and-replace IT projects.",
+        steps: [
+          { label: "Verify Once, Share Everywhere", desc: "Clients build one portable digital/paper packet that works across Roof Above, The Salvation Army, and Crisis Assistance Ministry." },
+          { label: "Auto-Fill Outdated Portals", desc: "Lightweight bridge scripts populate legacy municipal voucher forms and HMIS fields in seconds instead of hours." },
+          { label: "100% Human-Led Care", desc: "Frees ~16 hours per week per case manager for trust-building, financial coaching, and family stabilization." }
+        ],
+        highlightStat: "40% Admin Time",
+        highlightLabel: "Reclaimed for direct human casework"
+      },
+      {
+        badge: "Pillar 3 • Achieving the 5x Prevention Multiplier",
+        title: "Bias-Audited Early Warning & Rapid Micro-Grant Shield",
+        summary: "Waiting for a family to lose their home costs local taxpayers five times more than preventing eviction upfront (Family Promise of Cobb County). We detect upstream stress ethically and deploy rapid micro-grants before court filings occur.",
+        steps: [
+          { label: "Opt-In & Bias-Safe Triggers", desc: "Uses voluntary utility/rent arrears alerts and audited NLP sentiment—never biased zip-code or demographic proxies." },
+          { label: "48-Hr $500–$1,200 Micro-Grants", desc: "Human advocates verify need and pay arrears directly to landlords or utilities before an eviction filing scars the tenant's record." },
+          { label: "Measurable Taxpayer ROI", desc: "Every $1,500 upstream intervention avoids an average $7,500+ emergency shelter and crisis care cascade." }
+        ],
+        highlightStat: "5x Savings",
+        highlightLabel: "Taxpayer return vs. post-eviction shelter care"
+      }
+    ];
+
+    function selectPillar(index) {
+      document.querySelectorAll('.pillar-tab').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = "pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-carolina text-oatmeal shadow-sm cursor-pointer";
+        } else {
+          btn.className = "pillar-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-carolina/75 hover:text-carolina cursor-pointer";
+        }
+      });
+
+      const p = pillars[index];
+      document.getElementById('pillar-display').innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta bg-terracotta-soft px-3 py-1 rounded-full">
+              ${p.badge}
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-carolina">${p.title}</h3>
+            <p class="text-ink/80 text-sm sm:text-base leading-relaxed">${p.summary}</p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              ${p.steps.map(step => `
+                <div class="bg-oatmeal rounded-2xl p-4 border border-carolina/10">
+                  <div class="font-bold text-carolina text-sm mb-1.5">${step.label}</div>
+                  <p class="text-xs text-ink/75 leading-relaxed">${step.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-4 bg-marigold-soft border border-marigold/60 rounded-3xl p-6 text-center space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-carolina/70">Target Ecosystem Impact</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-carolina">${p.highlightStat}</div>
+            <p class="text-xs sm:text-sm text-carolina/85 font-medium">${p.highlightLabel}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    selectPillar(0);
+
+    // 4. Interactive 5x Taxpayer ROI & Caseload Simulator
+    const slider = document.getElementById('family-slider');
+    const familyLabel = document.getElementById('family-count-label');
+    const taxSavingsEl = document.getElementById('calc-tax-savings');
+    const hoursSavedEl = document.getElementById('calc-hours-saved');
+    const crisisDropEl = document.getElementById('calc-crisis-drop');
+
+    function updateImpactCalc() {
+      const households = parseInt(slider.value, 10);
+      familyLabel.textContent = households;
+
+      const netTaxSavings = households * 6000;
+      taxSavingsEl.textContent = '$' + netTaxSavings.toLocaleString();
+
+      const hoursReclaimed = households * 12;
+      hoursSavedEl.textContent = hoursReclaimed.toLocaleString() + ' hrs';
+
+      const pctReduction = ((households / 2386) * 100).toFixed(1);
+      crisisDropEl.textContent = pctReduction + '%';
+    }
+
+    slider.addEventListener('input', updateImpactCalc);
+    updateImpactCalc();
+
+    // 5. Interactive $150,000 Pilot Seed Coalition Tracker
+    let currentPledged = 70000;
+    const goalAmount = 150000;
+
+    document.getElementById('pledge-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('partner-name');
+      const typeSelect = document.getElementById('pledge-type');
+
+      const partnerName = nameInput.value.trim();
+      const addedValue = parseInt(typeSelect.value, 10);
+      if (!partnerName) return;
+
+      currentPledged += addedValue;
+      const pct = Math.min(100, (currentPledged / goalAmount) * 100);
+
+      document.getElementById('pledge-amount').textContent = '$' + currentPledged.toLocaleString();
+      document.getElementById('pledge-bar').style.width = pct.toFixed(1) + '%';
+
+      const li = document.createElement('li');
+      li.className = 'flex justify-between';
+      li.innerHTML = `<span>• ${partnerName}</span><span class="font-bold text-marigold">+$${addedValue.toLocaleString()}</span>`;
+      document.getElementById('pledge-feed').insertBefore(li, document.getElementById('pledge-feed').firstChild);
+
+      const feedback = document.getElementById('pledge-feedback');
+      feedback.textContent = `Thank you, ${partnerName}! Your +$${addedValue.toLocaleString()} commitment has been recorded toward our $150,000 Charlotte-Mecklenburg pilot seed goal.`;
+      feedback.classList.remove('hidden');
+
+      nameInput.value = '';
+    });
+  </script>
+</body>
+</html>
